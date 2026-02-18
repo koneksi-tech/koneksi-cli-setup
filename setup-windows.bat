@@ -100,7 +100,7 @@ echo Creating .env configuration file...
 (
 echo APP_KEY=pH0s9fH2ZecZlZcxnZK44wTVkiGPs5vN     # Secret key for internal authentication or encryption
 echo MODE=release                                 # Use 'debug' to display verbose logs
-echo API_URL=https://uat.koneksi.co.kr            # URL of the central API the engine will communicate with
+echo API_URL=https://api.koneksi.co.kr            # URL of the central API the engine will communicate with
 echo RETRY_COUNT=5                                # Number of retry attempts for failed requests or operations
 echo MAX_UPLOAD_FILE_SIZE=10                      # Unit of GB (ex. 1 = 1GB, 10 = 10GB) Default is 10GB
 echo CONCURRENT_WORKERS=3                         # Number of concurrent uploads
