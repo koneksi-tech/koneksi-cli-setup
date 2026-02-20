@@ -105,10 +105,10 @@ koneksi health
 
 ```bash
 # Login with credentials
-koneksi auth login --email user@example.com --password yourpassword 
+koneksi auth login --email "user@example.com" --password "yourpassword" 
 
 # Logout
-koneksi auth logout --email user@example.com
+koneksi auth logout
 ```
 
 ### Backup & Recovery Scenario
@@ -117,64 +117,101 @@ koneksi auth logout --email user@example.com
 1. File Upload
 ```bash
 # Upload file
-koneksi file upload --file-path /path/to/file.txt --email user@example.com
+koneksi file upload --file-path "/path/to/file.txt"
 ```
 2. Folder Upload
 ```bash
 # Upload directory
-koneksi directory upload --path /path/to/directory --email user@example.com
+koneksi directory upload --path "/path/to/directory"
 ```
 3. Real-time backups
 ```bash
-# Add realtime backup location
-koneksi realtime-backup path add --path /path/to/directory --email user@example.com
+# Create realtime backup config
+koneksi realtime-backup config create --path "/path/to/directory"
 
 # Verify current backup location
-koneksi realtime-backup path read --email user@example.com
+koneksi realtime-backup config read
 
-# Start initial backup
-koneksi realtime-backup realtime start --email user@example.com
+# Synchronize Realtime Backup Config
+koneksi realtime-backup config sync
 
-# Start watcher to detect backup location changes
-koneksi realtime-backup watcher start --email user@example.com
+# Verify watcher status
+koneksi realtime-backup watcher status
 
-# List realtime backup queue to check in-progress / pending uploads
-koneksi realtime-backup queues read --email user@example.com
+# Verify directory stats
+koneksi realtime-backup directory stats --path "/recovery/path"
 
-# Stop watcher to disable backup location changes detection
-koneksi realtime-backup watcher stop --email user@example.com
+# Read realtime-backup queues
+koneksi realtime-backup queue read
 
-# Remove realtime backup location
-koneksi realtime-backup path remove --email user@example.com
+# Retry upload realtime-backup queue
+koneksi realtime-backup queue retry-upload --queue-id "6872514c6d0ee8a367c7aa1d"
+
+# Delete realtime-backup queues
+koneksi realtime-backup queues delete --queue-id "6872514c6d0ee8a367c7aa1d"
+
+# Start the realtime backup process for configured directories
+koneksi realtime-backup realtime start
+
+# Synchronize realtime backups
+koneksi realtime-backup realtime sync
+
 ```
 
 #### Verify Backups
 
 ```bash
 # List root directory content
-koneksi directory read --email user@example.com
+koneksi directory read
 
 # List specific directory content
-koneksi directory read --directory-id 6899f1bbdafb251035d62d67 --email user@example.com
+koneksi directory read --directory-id "6899f1bbdafb251035d62d67"
 ```
 
 #### Recovery Operations
 
 ```bash
 # Create recovery request (it will start the initial recovery process)
-koneksi recovery request --path /path/to/recovery-path --scope full --email user@example.com
+koneksi recovery request --path "/path/to/recovery-path" --scope "full"
 
 # List recovery requests (view recovery requests history)
-koneksi recovery list --email user@example.com
+koneksi recovery list
+
+# Read recovery request (view a specific recovery request)
+koneksi recovery read --request-id "6872514c6d0ee8a367c7aa1d"
 
 # List recovery request queue items (view all pending files to recover)
-koneksi recovery list-queue --recovery-id 6899e7cedafb251035d62d66 --email user@example.com
+koneksi recovery list-queue --recovery-id "6899e7cedafb251035d62d66" --page 1 --limit 50
 
-# Process recovery queue (if recovery fails, we can use this to retry)
-koneksi recovery process-queue --recovery-id 6899e7cedafb251035d62d66 --email user@example.com
+# Process recovery queue
+koneksi recovery process-queue --item-id "6872514c6d0ee8a367c7aa1d"
+
+# Update recovery request (Update recovery path or scope)
+koneksi recovery update-request --recovery-id "6872514c6d0ee8a367c7aa1d" --path "/recovery/path" --scope "point_in_time" --start-date "2021-01-01T00:00:00Z" --end-date "2021-01-02T23:59:59Z"
+
+# Update Request status
+koneksi recovery update-request-status --recovery-id "6872514c6d0ee8a367c7aa1d" --status "in_progress"
+
+# Retrieve the scope or details of a recovery request
+koneksi recovery get-request-scope --recovery-id "6872514c6d0ee8a367c7aa1d"
+
+# Read Recovery Queue details
+koneksi recovery read-queue --queue-item-id "6872514c6d0ee8a367c7aa1d" --page 1 --limit 50
+
+# Retry all recovery queue items
+koneksi recovery retry-all-queue-item --queue-item-id "6872514c6d0ee8a367c7aa1d"
+
+# Retry a recovery queue item
+koneksi recovery retry-queue-item --queue-item-id "6872514c6d0ee8a367c7aa1d"
+
+# Start recovery request
+koneksi recovery start --request-id "6872514c6d0ee8a367c7aa1d"
 
 # Delete recovery request (force stop ongoing recovery or remove recovery request from history)
-koneksi recovery delete --recovery-id 6899e7cedafb251035d62d66 --email user@example.com
+koneksi recovery delete --recovery-id "6872514c6d0ee8a367c7aa1d"
+
+# Delete recovery queue item
+koneksi recovery delete-queue-item --item-id "6872514c6d0ee8a367c7aa1d"
 
 ```
 
