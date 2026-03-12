@@ -89,7 +89,11 @@
 
 ## Developer Guide
 
-The Koneksi CLI provides various commands for interacting with the engine and managing operations. You can find all CLI commands here: [Koneksi CLI Guide](https://koneksi-1.gitbook.io/docs/command-line-tools/unified-cli/command-guides)
+The Koneksi CLI provides various commands for interacting with the engine and managing operations.
+
+**Command reference:**  
+- **[Command Guide (GitHub)](https://github.com/koneksi-tech/koneksi-cli/blob/main/docs/COMMANDGUIDE.md)** — Full list of CLI commands and options.  
+- [Koneksi CLI Guide (GitBook)](https://koneksi-1.gitbook.io/docs/command-line-tools/unified-cli/command-guides) — Documentation and usage guides.
 
 #### Basic Commands
 
